@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI StudyMate</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f4ff;
+            color: #242044;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: linear-gradient(135deg, #6c5ce7, #8e7cff);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .language select {
+            padding: 7px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .login-btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 12px;
+            background: #a58fff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ================= LOGIN / REGISTER ================= */
+
+        .login-box {
+            position: fixed;
+            top: 80px;
+            right: 30px;
+            width: 280px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd6ec, #ddd4ff, #d5f5ff);
+            border: 2px solid #a66cff;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(108, 92, 231, .25);
+            z-index: 1000;
+        }
+
+        .login-box h2 {
+            color: #6c5ce7;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .login-box input {
+            width: 90%;
+            padding: 9px;
+            margin: 5px;
+            border: 2px solid #d5c8ff;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .login-box button {
+            margin-top: 7px;
+            padding: 9px 20px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6c5ce7, #ff6fae);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            transform: scale(1.04);
+        }
+
+        .login-box p {
+            font-size: 11px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            padding: 70px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #6c5ce7;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .start-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .start-btn:hover {
+            background: #5545d6;
+        }
+
+        /* ================= AI CARD ================= */
+
+        .ai-card {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(70, 50, 150, 0.15);
+            text-align: center;
+        }
+
+        .ai-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .ai-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .ai-card p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .ai-chat {
+            margin-top: 15px;
+        }
+
+        .ai-chat input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e3defc;
+            border-radius: 10px;
+        }
+
+        .ai-chat button {
+            margin-top: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #6c5ce7;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #aiAnswer {
+            margin-top: 12px;
+            color: #555;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            padding: 50px 7%;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* ================= SUBJECTS ================= */
+
+        #semesterSelect {
+            padding: 10px;
+            border: 2px solid #e3defc;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .subject-button {
+            background: white;
+            border: 2px solid #e3defc;
+            color: #4b3fa7;
+            padding: 14px 18px;
+            margin: 8px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .subject-button:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        /* ================= TIMER ================= */
+
+        .timer-box {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .timer-label {
+            margin-bottom: 10px;
+        }
+
+        .quick-times,
+        .custom-time {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .quick-times button,
+        .custom-time button {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 12px;
+            background: white;
+            color: #6c5ce7;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+        }
+
+        .custom-time input {
+            width: 65px;
+            padding: 9px;
+            border: 2px solid #e3defc;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .custom-time span {
+            font-size: 12px;
+            font-weight: bold;
+            color: #777;
+        }
+
+        .timer-controls {
+            margin-top: 12px;
+        }
+
+        .timer-controls button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .pause-btn {
+            background: #ffcf70;
+            color: #5c4500;
+        }
+
+        .reset-btn {
+            background: #ff8fa3;
+            color: white;
+        }
+
+        /* ================= PLANNER ================= */
+
+        .planner-box {
+            margin-top: 12px;
+        }
+
+        .planner-box input {
+            padding: 9px;
+            border: 2px solid #e3defc;
+            border-radius: 12px;
+            width: 70%;
+        }
+
+        .planner-add {
+            padding: 9px;
+            border: none;
+            border-radius: 12px;
+            background: #6c5ce7;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 50px;
+            background: #242044;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-card {
+                width: 100%;
+            }
+    }
+.close-btn {
+    float: right;
+    background: #ff6b81;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    background: #ff4757;
+}
+
+.flashcard-box {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f3e8ff, #e0f2fe);
+}
+
+.flashcard {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    margin: 20px auto;
+    perspective: 1000px;
+}
+
+.flashcard-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 22px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    backface-visibility: hidden;
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.2);
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #ffe082, #ffb3c6, #e9b7ff);
+    color: #38245f;
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #a7f3d0, #67e8f9, #c4b5fd);
+    color: #24345c;
+    transform: rotateY(180deg);
+}
+
+.notes-box button,
+.flashcard-box button {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.22);
+    transition: all 0.25s ease;
+    margin: 8px 4px;
+}
+
+.notes-box button:hover,
+.flashcard-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.3);
+}
+
+.notes-box button:active,
+.flashcard-box button:active {
+    transform: scale(0.97);
+}
+
+
+
+    </style>
+    
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            ✨ AI StudyMate
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#subjects">Subjects</a>
+        </nav>
+<button class="login-btn" id="loginButton" onclick="openLogin()">
+    🔐 Login
+</button>
+
+        <div class="language">
+            <select>
+                <option>English</option>
+                <option>ಕನ್ನಡ</option>
+                <option>हिन्दी</option>
+            </select>
+        </div>
+
+    </header>
+
+
+    <!-- ================= LOGIN BOX ================= -->
+
+    <div class="login-box" id="loginBox" style="display:none;">
+
+        <h2>🔐 Student Login</h2>
+        <button class="close-btn" type="button" onclick="closeLogin()">✖</button>
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="📧 Email"
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="🔑 Password"
+        >
+
+        <button type="button" onclick="loginStudent()">
+            Login
+        </button>
+
+        <p>
+            Don't have an account?
+            <button type="button" onclick="openRegister()">
+                Register
+            </button>
+        </p>
+
+    </div>
+
+
+    <!-- ================= REGISTER BOX ================= -->
+
+    <div class="login-box" id="registerBox" style="display:none;">
+
+        <h2>📝 Student Register</h2>
+        <button class="close-btn" type="button" onclick="closeRegister()">✖</button>
+
+        <input
+            type="text"
+            id="registerName"
+            placeholder="👤 Name"
+        >
+
+        <input
+            type="email"
+            id="registerEmail"
+            placeholder="📧 Email"
+        >
+
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="🔑 Password"
+        >
+
+        <button type="button" onclick="registerStudent()">
+            Register
+        </button>
+
+        <p>
+            Already have an account?
+            <button type="button" onclick="openLogin()">
+                Login
+            </button>
+        </p>
+
+    </div>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Learn Smarter with
+                <span>AI StudyMate</span>
+            </h1>
+
+            <p>
+                Your AI and NLP based smart learning assistant
+                designed especially for BCA students.
+            </p>
+
+            <button class="start-btn" id="startbtn">
+                🚀 Start Learning
+            </button>
+
+        </div>
+
+
+        <div class="ai-card">
+
+            <div class="ai-icon">
+                🤖
+            </div>
+
+            <h2>
+                Your AI Study Partner
+            </h2>
+
+            <p>
+                Ask questions, upload notes, create flashcards,
+                take quizzes and plan your studies.
+            </p>
+
+            <div class="ai-chat" id="aiChatBox">
+
+                <input
+                    type="text"
+                    id="aiQuestion"
+                    placeholder="Ask your question..."
+                >
+
+                <button onclick="sendQuestion()">
+                    Ask AI 🤖
+                </button>
+
+                <p id="aiAnswer"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features" id="features">
+
+        <h2>
+            Everything You Need to Study Better
+        </h2>
+
+        <div class="feature-grid">
+
+
+            <!-- AI ASSISTANT -->
+
+            <div class="feature-card" id="aiAssistant">
+
+                <div class="icon">🤖</div>
+
+                <h3>
+                    AI Study Assistant
+                </h3>
+
+                <p>
+                    Ask questions and get simple,
+                    easy-to-understand explanations.
+                </p>
+
+            </div>
+
+
+<!-- NOTES & PDF ANSWERER -->
+
+<div class="feature-card" id="notesCard">
+
+    <div class="icon">📄</div>
+
+    <h3>Notes & PDF Answer</h3>
+    <p>
+        Upload your study material and
+        ask questions from your notes.
+    </p>
+
+    <div class="notes-box" style="display: none;">
+
+        <h4>📚 Upload Your Notes</h4>
+
+        <input
+            type="file"
+            id="notesFile"
+            accept=".pdf"
+        >
+
+        <button onclick="uploadNotes()">
+            📤 Upload PDF
+        </button>
+        
+
+
+<label for="pdfLanguage">🌐 Summary Language</label>
+
+<select id="pdfLanguage">
+    <option value="English">English</option>
+    <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+    <option value="Hindi">हिन्दी (Hindi)</option>
+</select>
+
+        <p id="notesStatus"></p>
+
+        <textarea
+            id="notesQuestion"
+            placeholder="Ask a question from your notes..."
+            rows="3"
+        ></textarea>
+<button type="button" onclick="askPdfQuestion()">
+    ✨ Ask AI
+</button>
+
+        <div id="notesAnswer"></div>
+
+    </div>
+
+</div>
+
+
+            <!-- FLASHCARDS -->
+
+      <div class="feature-card" id="flashcardCard">
+
+    <div class="feature-icon">🧠</div>
+
+    <h3>Smart Flashcards</h3>
+
+    <p>
+        Generate smart flashcards from your BCA subjects and topics.
+    </p>
+
+    <div class="flashcard-box" style="display: none;">
+
+        <h4>🎓 Choose Your Study Topic</h4>
+
+        <!-- Semester -->
+        <select id="flashcardSemester">
+            <option value="">Select Semester</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+        </select>
+
+        <!-- Subject -->
+        <select id="flashcardSubject">
+            <option value="">Select Subject</option>
+        </select>
+
+        <!-- Topic -->
+        <input
+            type="text"
+            id="flashcardTopic"
+            placeholder="Enter topic, e.g. Cryptography"
+        >
+
+        <button onclick="generateFlashcard()">
+            ✨ Generate Flashcard
+        </button>
+
+        <!-- Flashcard -->
+        <div
+            class="flashcard"
+            id="flashcard"
+            style="display: none;"
+        >
+
+            <div class="flashcard-inner">
+
+                <div
+                    class="flashcard-front"
+                    id="flashcardQuestion"
+                >
+                    Question will appear here
+                </div>
+
+                <div
+                    class="flashcard-back"
+                    id="flashcardAnswer"
+                >
+                    Answer will appear here
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            id="flipButton"
+            onclick="flipCard()"
+            style="display: none;"
+        >
+            🔄 Flip Card
+        </button>
+
+        <button
+            id="nextFlashcardButton"
+            onclick="nextFlashcard()"
+            style="display: none;"
+        >
+            ➡️ Next Question
+        </button>
+
+        <p id="flashcardStatus"></p>
+
+    </div>
+
+</div>
+
+           
+<!-- QUIZ -->
+<div class="feature-card" id="quizCard">
+    <div class="icon">🧠</div>
+    <h3>AI Topic-Based Quiz</h3>
+    <p>Choose any topic and test your knowledge with AI-generated questions!</p>
+
+    <div class="quiz-box" style="display: none; margin-top: 15px;"
+         onclick="event.stopPropagation()">
+
+        <label for="quizTopic">📚 Enter Your Topic</label>
+        <input
+            type="text"
+            id="quizTopic"
+            placeholder="e.g. Python, DBMS, Artificial Intelligence"
+        >
+
+        <label for="quizDifficulty">🎯 Select Difficulty</label>
+        <select id="quizDifficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <button type="button" onclick="generateQuiz()">
+            ✨ Generate Quiz
+        </button>
+
+        <div id="quizStatus" style="margin-top: 12px;"></div>
+        <div id="quizQuestions"></div>
+        <div id="quizResult"></div>
+    </div>
+</div>
+
+
+
+            
+<!-- STUDY PLANNER -->
+
+<div class="feature-card" id="studyPlannerCard">
+
+    <div class="icon">📅</div>
+
+    <h3>Study Planner</h3>
+
+    <p>
+        Organize your subjects and
+        create your personal study schedule.
+    </p>
+
+    <div class="planner-box" style="display:none;">
+
+        <input
+            type="text"
+            id="plannerTask"
+            placeholder="📝 Add study topic"
+        >
+
+        <button
+            class="planner-add"
+            onclick="addTask()"
+        >
+            ➕ Add
+        </button>
+
+        <p id="taskResult"></p>
+
+        <div id="plannerTaskList"></div>
+
+    </div>
+
+</div>
+
+<!-- GAMIFICATION -->
+
+
+
+            <!-- GAMIFICATION -->
+
+            <div class="feature-card" id="gamificationCard">
+
+                <div class="icon">🏆</div>
+
+                <h3>
+                    Gamification
+                </h3>
+
+                <p>
+                    Earn points, maintain streaks
+                    and unlock badges.
+                </p>
+
+                <div class="game-box" style="display:none;">
+
+                    ⭐ Points:
+                    <b id="points">0</b>
+
+                    <br>
+
+                    🔥 Streak:
+                    <b id="streak">0 days</b>
+
+                    <br>
+
+                    🏅 Badge:
+                    <b id="badge">Beginner</b>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDY TIMER -->
+
+            <div class="feature-card" id="studyTimerCard">
+
+                <div class="icon">⏱️</div>
+
+                <h3>
+                    Study Timer
+                </h3>
+
+                <p>
+                    Focus better with a simple study timer.
+                </p>
+
+                <div class="timer-box" style="display:none;">
+
+                    <p class="timer-label">
+                        How long do you want to study?
+                    </p>
+
+                    <div class="quick-times">
+
+                        <button onclick="setTimer(15)">
+                            15 min
+                        </button>
+
+                        <button onclick="setTimer(25)">
+                            25 min
+                        </button>
+
+                        <button onclick="setTimer(45)">
+                            45 min
+                        </button>
+
+                        <button onclick="setTimer(60)">
+                            60 min
+                        </button>
+
+                    </div>
+
+
+                    <div class="custom-time">
+
+                        <input
+                            type="number"
+                            id="customMinutes"
+                            placeholder="Custom"
+                            min="1"
+                        >
+
+                        <span>
+                            minutes
+                        </span>
+
+                        <button onclick="setCustomTimer()">
+                            Set
+                        </button>
+
+                    </div>
+
+
+                    <h2 id="timer">
+                        25:00
+                    </h2>
+
+
+                    <div class="timer-controls">
+
+                        <button
+                            class="start-btn"
+                            onclick="startTimer()"
+                        >
+                            ▶ Start Focus
+                        </button>
+
+                        <button
+                            class="pause-btn"
+                            onclick="pauseTimer()"
+                        >
+                            ⏸ Pause
+                        </button>
+
+                        <button
+                            class="reset-btn"
+                            onclick="resetTimer()"
+                        >
+                            ↻ Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SUBJECTS ================= -->
+
+    <section class="features" id="subjects">
+
+        <h2>
+            📚 BCA Learning Hub
+        </h2>
+
+        <div class="feature-card">
+
+            <h3>
+                Select Your Semester
+            </h3>
+
+            <br>
+
+            <select id="semesterSelect">
+
+                <option>
+                    Select Semester
+                </option>
+
+                <option>
+                    Semester 1
+                </option>
+
+                <option>
+                    Semester 2
+                </option>
+
+                <option>
+                    Semester 3
+                </option>
+
+                <option>
+                    Semester 4
+                </option>
+
+                <option>
+                    Semester 5
+                </option>
+
+                <option>
+                    Semester 6
+                </option>
+
+            </select>
+
+            <br><br>
+
+            <p id="subjectList">
+                Your subjects and topics will appear here
+                after selecting a semester.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 AI StudyMate - By Mahima P
+        </p>
+
+        <p>
+            AI & NLP Based Smart Learning Assistant
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
