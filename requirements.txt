@@ -1,0 +1,5 @@
+Flask
+Werkzeug
+pypdf
+google-genai
+gunicorn
